@@ -2,7 +2,7 @@
 🚀 *A lightning-fast, real-time chat application with an elegant UI and seamless performance.*  
 
 <p align="center">
-  <img src="https://github.com/Tusharxhub/Chatty/blob/main/logo.png?raw=true">
+  <img src="https://github.com/Tushardevx01/Chatty/blob/main/logo.png?raw=true">
 </p>
 
 ---
@@ -37,7 +37,7 @@ Experience the application in action:
 
 | ✨Sign up | 💬 Login | ⚙️ Setting |
 |------|------|------|
-| ![Sign up](https://github.com/Tusharxhub/Chatty/blob/main/Signup.png?raw=true) | ![Login](https://github.com/Tusharxhub/Chatty/blob/main/Login.png?raw=true) | ![Setting](https://github.com/Tusharxhub/Chatty/blob/main/Setting.png?raw=true) |
+| ![Sign up](https://github.com/Tushardevx01/Chatty/blob/main/Signup.png?raw=true) | ![Login](https://github.com/Tushardevx01/Chatty/blob/main/Login.png?raw=true) | ![Setting](https://github.com/Tushardevx01/Chatty/blob/main/Setting.png?raw=true) |
 
 ---
 
@@ -45,7 +45,7 @@ Experience the application in action:
 
 1️⃣ Clone the repo:  
 ```sh
-git clone https://github.com/Tusharxhub/Chatty.git
+git clone https://github.com/Tushardevx01/Chatty.git
 cd Chatty
 ```
   
@@ -98,7 +98,7 @@ npm start
 
 📩 **Contact Me:**  
 📧 [*Email*](mailto:t.k.d.dey2033929837@gmail.com)  
-🔗 [*GitHub*](https://github.com/Tusharxhub)  
+🔗 [*GitHub*](https://github.com/Tushardevx01)  
 📸 [*Instagram*](https://www.instagram.com/tushardevx01/)  
 
 🌟 **Star this repo if you love it!** 🚀💖  
@@ -107,4 +107,4 @@ npm start
 
 ### **💥 Let's Build Something Amazing Together! 💥**  
 
-🔥 **[Fork Now](https://github.com/Tusharxhub/Chatty/fork) & Start Contributing!** 🚀
+🔥 **[Fork Now](https://github.com/Tushardevx01/Chatty/fork) & Start Contributing!** 🚀
