@@ -1,5 +1,6 @@
-# **💬 Chatty - Real-Time Chat Application**  
-🚀 *A lightning-fast, real-time chat application with an elegant UI and seamless performance.*  
+# **💬 Chatty - Real-Time Chat Application**
+
+🚀 *A lightning-fast, real-time chat application with an elegant UI and seamless performance.*
 
 <p align="center">
   <img src="https://github.com/Tushardevx01/Chatty/blob/main/logo.png?raw=true">
@@ -9,31 +10,33 @@
 
 🚀 **Live Demo**  
 Experience the application in action:  
-🔗 *[Chatty App](Coming soon)* – Live Preview  
+🔗 *[Chatty App](Coming soon)* – Live Preview
 
 ---
 
-## **🛠️ Tech Stack**  
+## **🛠️ Tech Stack**
 
-💻 **Frontend:** `React.js`, `Tailwind CSS`  
-⚡ **Backend:** `Node.js`, `Express.js`  
-🗄️ **Database:** `MongoDB`  
-🔐 **Authentication:** `JWT`, `Google OAuth`  
-⚡ **Real-time:** `Socket.io`  
-
----
-
-## **🔥 Features That Set Us Apart**  
-
-✅ **Live Chat** – Real-time messaging powered by WebSockets  
-✅ **Private & Group Chats** – Chat 1-on-1 or in groups  
-✅ **Secure Authentication** – JWT & Google OAuth login  
-✅ **Sleek UI** – Modern, responsive design with mode switching 🔄  
-✅ **Fast & Scalable** – Optimized for speed & efficiency  
+💻 **Framework:** `Next.js (App Router)`, `TypeScript`  
+🎨 **Styling:** `Tailwind CSS`, `DaisyUI`  
+📦 **State Management:** `Zustand`  
+🗄️ **Database:** `MongoDB` (`Mongoose`)  
+🔐 **Authentication:** `JWT` (HTTP-only cookies)  
+☁️ **Media Storage:** `Cloudinary`  
+⚡ **Real-time:** `Socket.io`
 
 ---
 
-## **📸 Screenshots**  
+## **🔥 Features That Set Us Apart**
+
+✅ **Live Chat** – Real-time messaging & online status powered by Socket.io  
+✅ **Image Sharing** – Upload profile pictures and chat attachments via Cloudinary  
+✅ **Secure Authentication** – JWT authentication with HTTP-only cookies  
+✅ **Sleek UI** – 32 DaisyUI themes with live preview & persistence 🔄  
+✅ **Unified Codebase** – Single Next.js + TypeScript full-stack application
+
+---
+
+## **📸 Screenshots**
 
 | ✨Sign up | 💬 Login | ⚙️ Setting |
 |------|------|------|
@@ -41,70 +44,60 @@ Experience the application in action:
 
 ---
 
-## **🚀 Quick Start**  
+## **🚀 Quick Start**
 
-1️⃣ Clone the repo:  
+1️⃣ Clone the repo:
 ```sh
 git clone https://github.com/Tushardevx01/Chatty.git
 cd Chatty
 ```
-  
-2️⃣ Install dependencies:  
+
+2️⃣ Install dependencies:
 ```sh
 npm install
-cd backend && npm install
-cd ../frontend && npm install
-cd ..
 ```
 
 3️⃣ Setup environment variables:  
-Create a `.env` file in the `backend` directory (use `backend/.env.example` as reference):  
-```sh
-cd backend
-cp .env.example .env
+Create a `.env` file in the root directory with the following keys:
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+
+PORT=3000
+NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-Edit the `.env` file with your credentials:
-- **MONGODB_URI**: Your MongoDB connection string
-- **JWT_SECRET**: A secure random string for JWT tokens
-- **CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET**: Your Cloudinary credentials
-- **PORT**: Server port (default: 5001)
-- **NODE_ENV**: development or production
-
-4️⃣ Run the app:  
+4️⃣ Run the app:
 ```sh
-# Run both frontend and backend in development mode
-# Terminal 1 - Backend
-cd backend
+# Development
 npm run dev
 
-# Terminal 2 - Frontend
-cd frontend
-npm run dev
-```
-
-Or run backend only:
-```sh
+# Production
+npm run build
 npm start
 ```
 
-🚀 *And BOOM! Your chat app is live!* 🎉  
+🚀 *And BOOM! Your chat app is live at `http://localhost:3000`!* 🎉
 
 ---
 
-## **🌍 Contribute & Support**  
+## **🌍 Contribute & Support**
 
-💡 Got ideas? Found a bug? PRs are welcome!  
+💡 Got ideas? Found a bug? PRs are welcome!
 
 📩 **Contact Me:**  
 📧 [*Email*](mailto:t.k.d.dey2033929837@gmail.com)  
 🔗 [*GitHub*](https://github.com/Tushardevx01)  
-📸 [*Instagram*](https://www.instagram.com/tushardevx01/)  
+📸 [*Instagram*](https://www.instagram.com/tushardevx01/)
 
-🌟 **Star this repo if you love it!** 🚀💖  
+🌟 **Star this repo if you love it!** 🚀💖
 
 ---
 
-### **💥 Let's Build Something Amazing Together! 💥**  
+### **💥 Let's Build Something Amazing Together! 💥**
 
 🔥 **[Fork Now](https://github.com/Tushardevx01/Chatty/fork) & Start Contributing!** 🚀
