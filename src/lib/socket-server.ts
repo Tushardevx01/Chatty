@@ -1,21 +1,42 @@
 import type { Server as SocketIOServer } from "socket.io";
 
 declare global {
-  // eslint-disable-next-line no-var
   var ioInstance: SocketIOServer | undefined;
-  // eslint-disable-next-line no-var
-  var userSocketMap: Record<string, string> | undefined;
+  var userSocketMap: Record<string, Set<string>> | undefined;
 }
 
-export function getUserSocketMap(): Record<string, string> {
+export function getUserSocketMap(): Record<string, Set<string>> {
   if (!globalThis.userSocketMap) {
     globalThis.userSocketMap = {};
   }
   return globalThis.userSocketMap;
 }
 
-export function getReceiverSocketId(userId: string): string | undefined {
-  return getUserSocketMap()[userId];
+export function addUserSocket(userId: string, socketId: string): void {
+  const map = getUserSocketMap();
+  if (!map[userId]) {
+    map[userId] = new Set();
+  }
+  map[userId].add(socketId);
+}
+
+export function removeUserSocket(userId: string, socketId: string): void {
+  const map = getUserSocketMap();
+  const sockets = map[userId];
+  if (!sockets) return;
+  sockets.delete(socketId);
+  if (sockets.size === 0) {
+    delete map[userId];
+  }
+}
+
+export function getOnlineUserIds(): string[] {
+  return Object.keys(getUserSocketMap());
+}
+
+export function getReceiverSocketIds(userId: string): string[] {
+  const sockets = getUserSocketMap()[userId];
+  return sockets ? Array.from(sockets) : [];
 }
 
 export function setIO(io: SocketIOServer): void {

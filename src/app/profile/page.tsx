@@ -3,7 +3,10 @@
 import { ChangeEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Camera, Loader, Mail, User } from "lucide-react";
+import toast from "react-hot-toast";
 import { useAuthStore } from "@/store/useAuthStore";
+
+const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
 
 export default function ProfilePage() {
   const { authUser, isCheckingAuth, isUpdatingProfile, updateProfile } =
@@ -21,13 +24,28 @@ export default function ProfilePage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select an image file");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE_BYTES) {
+      toast.error("Image size must be under 5MB");
+      e.target.value = "";
+      return;
+    }
+
     const reader = new FileReader();
     reader.readAsDataURL(file);
 
     reader.onload = async () => {
       const base64Image = reader.result as string;
       setSelectedImg(base64Image);
-      await updateProfile({ profilePic: base64Image });
+      const ok = await updateProfile({ profilePic: base64Image });
+      if (!ok) {
+        setSelectedImg(null);
+      }
     };
   };
 

@@ -3,14 +3,20 @@ declare module "socket.io-client" {
     connected: boolean;
     connect(): this;
     disconnect(): this;
-    on(event: string, listener: (...args: any[]) => void): this;
-    off(event: string, listener?: (...args: any[]) => void): this;
+    on<T extends unknown[]>(
+      event: string,
+      listener: (...args: T) => void
+    ): this;
+    off<T extends unknown[]>(
+      event: string,
+      listener?: (...args: T) => void
+    ): this;
   }
 
-  export function io(
-    opts?: {
-      query?: Record<string, string>;
-      [key: string]: unknown;
-    }
-  ): Socket;
+  export function io(opts?: {
+    withCredentials?: boolean;
+    reconnectionAttempts?: number;
+    query?: Record<string, string>;
+    [key: string]: unknown;
+  }): Socket;
 }

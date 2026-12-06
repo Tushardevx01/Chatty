@@ -6,11 +6,34 @@ import User from "@/models/User";
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, password } = await req.json();
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") {
+      return NextResponse.json(
+        { message: "Invalid request body" },
+        { status: 400 }
+      );
+    }
+
+    const { email, password } = body as Record<string, unknown>;
+
+    if (typeof email !== "string" || typeof password !== "string") {
+      return NextResponse.json(
+        { message: "Invalid credentials" },
+        { status: 400 }
+      );
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!normalizedEmail || !password) {
+      return NextResponse.json(
+        { message: "Invalid credentials" },
+        { status: 400 }
+      );
+    }
 
     await connectDB();
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: normalizedEmail });
     if (!user) {
       return NextResponse.json(
         { message: "Invalid credentials" },
@@ -33,10 +56,11 @@ export async function POST(req: NextRequest) {
         fullName: user.fullName,
         email: user.email,
         profilePic: user.profilePic,
+        createdAt: user.createdAt,
       },
       { status: 200 }
     );
-    setAuthCookie(response, token);
+    setAuthCookie(response, token, req);
 
     return response;
   } catch (error) {

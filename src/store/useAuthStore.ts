@@ -4,6 +4,7 @@ import { create } from "zustand";
 import toast from "react-hot-toast";
 import { io, Socket } from "socket.io-client";
 import { axiosInstance } from "@/lib/axios";
+import { useChatStore } from "@/store/useChatStore";
 import type { User } from "@/types";
 
 interface SignupData {
@@ -33,7 +34,7 @@ interface AuthStore {
   signup: (data: SignupData) => Promise<void>;
   login: (data: LoginData) => Promise<void>;
   logout: () => Promise<void>;
-  updateProfile: (data: UpdateProfileData) => Promise<void>;
+  updateProfile: (data: UpdateProfileData) => Promise<boolean>;
   connectSocket: () => void;
   disconnectSocket: () => void;
 }
@@ -92,9 +93,10 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   logout: async () => {
     try {
       await axiosInstance.post("/auth/logout");
+      get().disconnectSocket();
+      useChatStore.getState().resetChat();
       set({ authUser: null });
       toast.success("Logged out successfully");
-      get().disconnectSocket();
     } catch (error: unknown) {
       const err = error as { response?: { data?: { message?: string } } };
       toast.error(err.response?.data?.message || "Failed to log out");
@@ -107,9 +109,11 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
       const res = await axiosInstance.put<User>("/auth/update-profile", data);
       set({ authUser: res.data });
       toast.success("Profile updated successfully");
+      return true;
     } catch (error: unknown) {
       const err = error as { response?: { data?: { message?: string } } };
       toast.error(err.response?.data?.message || "Failed to update profile");
+      return false;
     } finally {
       set({ isUpdatingProfile: false });
     }
@@ -117,14 +121,12 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
 
   connectSocket: () => {
     const { authUser, socket } = get();
-    if (!authUser || socket?.connected) return;
+    if (!authUser || socket) return;
 
     const newSocket = io({
-      query: {
-        userId: authUser._id,
-      },
+      withCredentials: true,
+      reconnectionAttempts: 5,
     });
-    newSocket.connect();
 
     set({ socket: newSocket });
 
@@ -135,7 +137,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
 
   disconnectSocket: () => {
     const { socket } = get();
-    if (socket?.connected) {
+    if (socket) {
       socket.disconnect();
     }
     set({ socket: null, onlineUsers: [] });

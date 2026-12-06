@@ -19,10 +19,18 @@ interface ChatStore {
   isMessagesLoading: boolean;
   getUsers: () => Promise<void>;
   getMessages: (userId: string) => Promise<void>;
-  sendMessage: (messageData: SendMessageData) => Promise<void>;
+  sendMessage: (messageData: SendMessageData) => Promise<boolean>;
   subscribeToMessages: () => void;
   unsubscribeFromMessages: () => void;
   setSelectedUser: (selectedUser: User | null) => void;
+  resetChat: () => void;
+}
+
+function getApiErrorMessage(error: unknown, fallback: string): string {
+  const err = error as {
+    response?: { data?: { message?: string; error?: string } };
+  };
+  return err.response?.data?.message || err.response?.data?.error || fallback;
 }
 
 export const useChatStore = create<ChatStore>((set, get) => ({
@@ -38,8 +46,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
       const res = await axiosInstance.get<User[]>("/messages/users");
       set({ users: res.data });
     } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
-      toast.error(err.response?.data?.message || "Failed to load users");
+      toast.error(getApiErrorMessage(error, "Failed to load users"));
     } finally {
       set({ isUsersLoading: false });
     }
@@ -49,27 +56,30 @@ export const useChatStore = create<ChatStore>((set, get) => ({
     set({ isMessagesLoading: true });
     try {
       const res = await axiosInstance.get<Message[]>(`/messages/${userId}`);
+      if (get().selectedUser?._id !== userId) return;
       set({ messages: res.data });
     } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
-      toast.error(err.response?.data?.message || "Failed to load messages");
+      toast.error(getApiErrorMessage(error, "Failed to load messages"));
     } finally {
-      set({ isMessagesLoading: false });
+      if (get().selectedUser?._id === userId) {
+        set({ isMessagesLoading: false });
+      }
     }
   },
 
   sendMessage: async (messageData) => {
-    const { selectedUser, messages } = get();
-    if (!selectedUser) return;
+    const { selectedUser } = get();
+    if (!selectedUser) return false;
     try {
       const res = await axiosInstance.post<Message>(
         `/messages/send/${selectedUser._id}`,
         messageData
       );
-      set({ messages: [...messages, res.data] });
+      set((state) => ({ messages: [...state.messages, res.data] }));
+      return true;
     } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
-      toast.error(err.response?.data?.message || "Failed to send message");
+      toast.error(getApiErrorMessage(error, "Failed to send message"));
+      return false;
     }
   },
 
@@ -80,14 +90,16 @@ export const useChatStore = create<ChatStore>((set, get) => ({
     const socket = useAuthStore.getState().socket;
     if (!socket) return;
 
+    socket.off("newMessage");
     socket.on("newMessage", (newMessage: Message) => {
-      const isMessageSentFromSelectedUser =
-        newMessage.senderId === selectedUser._id;
-      if (!isMessageSentFromSelectedUser) return;
+      const currentSelected = get().selectedUser;
+      if (!currentSelected || newMessage.senderId !== currentSelected._id) {
+        return;
+      }
 
-      set({
-        messages: [...get().messages, newMessage],
-      });
+      set((state) => ({
+        messages: [...state.messages, newMessage],
+      }));
     });
   },
 
@@ -97,4 +109,13 @@ export const useChatStore = create<ChatStore>((set, get) => ({
   },
 
   setSelectedUser: (selectedUser) => set({ selectedUser }),
+
+  resetChat: () =>
+    set({
+      messages: [],
+      users: [],
+      selectedUser: null,
+      isUsersLoading: false,
+      isMessagesLoading: false,
+    }),
 }));

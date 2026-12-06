@@ -8,10 +8,21 @@ export async function PUT(req: NextRequest) {
     const auth = await getAuthUser();
     if (auth.error) return auth.error;
 
-    const { profilePic } = await req.json();
-    if (!profilePic) {
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") {
       return NextResponse.json(
-        { message: "Profile pic is required" },
+        { message: "Invalid request body" },
+        { status: 400 }
+      );
+    }
+
+    const { profilePic } = body as Record<string, unknown>;
+    if (
+      typeof profilePic !== "string" ||
+      !profilePic.startsWith("data:image/")
+    ) {
+      return NextResponse.json(
+        { message: "Valid profile image is required" },
         { status: 400 }
       );
     }
